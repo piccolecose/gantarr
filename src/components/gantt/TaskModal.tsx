@@ -1,4 +1,6 @@
+import { Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Button } from "#/components/ui/button";
 import {
 	Dialog,
 	DialogContent,
@@ -6,13 +8,11 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "#/components/ui/dialog";
-import { Button } from "#/components/ui/button";
 import { Input } from "#/components/ui/input";
 import { Label } from "#/components/ui/label";
-import { useGantt } from "#/lib/gantt-context";
 import { parsePeople } from "#/lib/capacity";
+import { useGantt } from "#/lib/gantt-context";
 import { listGroups } from "#/lib/rollup";
-import { Trash2 } from "lucide-react";
 
 export default function TaskModal() {
 	const {
@@ -77,7 +77,9 @@ export default function TaskModal() {
 		>
 			<DialogContent className="sm:max-w-md">
 				<DialogHeader>
-					<DialogTitle className="font-display tracking-tight">Edit Task</DialogTitle>
+					<DialogTitle className="font-display tracking-tight">
+						Edit Task
+					</DialogTitle>
 				</DialogHeader>
 
 				<div className="space-y-4">

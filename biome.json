@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.2.4/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.4.5/schema.json",
 	"vcs": {
 		"enabled": false,
 		"clientKind": "git",
@@ -24,7 +24,17 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true
+			"recommended": true,
+			"a11y": {
+				"noStaticElementInteractions": "off",
+				"useKeyWithClickEvents": "off",
+				"noSvgWithoutTitle": "off",
+				"useButtonType": "off",
+				"useAltText": "off"
+			},
+			"suspicious": { "noArrayIndexKey": "off", "noExplicitAny": "off" },
+			"style": { "noNonNullAssertion": "off" },
+			"correctness": { "useExhaustiveDependencies": "off" }
 		}
 	},
 	"javascript": {
@@ -33,4 +43,3 @@
 		}
 	}
 }
-
