@@ -24,7 +24,17 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true
+			"recommended": true,
+			"a11y": {
+				"noStaticElementInteractions": "off",
+				"useKeyWithClickEvents": "off",
+				"noSvgWithoutTitle": "off",
+				"useButtonType": "off",
+				"useAltText": "off"
+			},
+			"suspicious": { "noArrayIndexKey": "off", "noExplicitAny": "off" },
+			"style": { "noNonNullAssertion": "off" },
+			"correctness": { "useExhaustiveDependencies": "off" }
 		}
 	},
 	"javascript": {

@@ -1,15 +1,11 @@
-import { useState, useEffect } from "react";
+import { ArrowRight, Trash2, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Button } from "#/components/ui/button";
 import { Input } from "#/components/ui/input";
 import { Label } from "#/components/ui/label";
-import { useGantt } from "#/lib/gantt-context";
 import { parsePeople } from "#/lib/capacity";
+import { useGantt } from "#/lib/gantt-context";
 import { listGroups } from "#/lib/rollup";
-import {
-	ArrowRight,
-	Trash2,
-	X,
-} from "lucide-react";
 
 export default function ItemDetailPanel() {
 	const {
@@ -64,7 +60,9 @@ export default function ItemDetailPanel() {
 	return (
 		<div className="w-72 flex-shrink-0 border-l border-border bg-card overflow-y-auto">
 			<div className="flex items-center justify-between border-b border-border px-4 py-2.5">
-				<h3 className="font-display text-sm font-bold tracking-tight">Work Item</h3>
+				<h3 className="font-display text-sm font-bold tracking-tight">
+					Work Item
+				</h3>
 				<button
 					type="button"
 					onClick={() => setSelectedItemId(null)}
@@ -263,8 +261,8 @@ export default function ItemDetailPanel() {
 						})}
 					</div>
 					<p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">
-						Drag the dot on a task&apos;s edge to link tasks. Click an
-						arrow to remove it.
+						Drag the dot on a task&apos;s edge to link tasks. Click an arrow to
+						remove it.
 					</p>
 				</div>
 
