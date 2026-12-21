@@ -3,8 +3,7 @@ import type { GanttProject } from "../types";
 import { decodeProject, extractImportToken } from "./project-link";
 
 export type ImportStatus =
-	| { state: "idle" }
-	| { state: "error"; message: string };
+	{ state: "idle" } | { state: "error"; message: string };
 
 /**
  * On mount, if the URL carries an `?import=<token>`, decode it into a project,

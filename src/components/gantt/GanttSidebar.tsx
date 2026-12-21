@@ -390,4 +390,4 @@ export default function GanttSidebar() {
 	);
 }
 
-export { ROW_HEIGHT, HEADER_HEIGHT };
+export { HEADER_HEIGHT, ROW_HEIGHT };
