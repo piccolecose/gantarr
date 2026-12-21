@@ -13,7 +13,7 @@ export function sanitizeFilename(name: string): string {
 	const cleaned = name
 		.trim()
 		// biome-ignore lint/suspicious/noControlCharactersInRegex: stripping control chars is the point
-		.replace(/[<>:"/\\|?*\x00-\x1f]/g, "")
+		.replace(/[<>:"/\\|?*\x00-\x1f]/g, "") // oxlint-disable-line no-control-regex
 		.replace(/\s+/g, "-")
 		.toLowerCase()
 		.slice(0, 100);
