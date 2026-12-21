@@ -20,7 +20,7 @@ export default defineConfig({
 			exclude: ["src/**/*.test.{ts,tsx}", "src/routeTree.gen.ts"],
 			reporter: ["text", "text-summary", "json-summary"],
 			// Ratchet: raise towards 75% as test PRs land; never lower it.
-			thresholds: { lines: 28 },
+			thresholds: { lines: 47 },
 		},
 	},
 });
