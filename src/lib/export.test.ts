@@ -454,3 +454,40 @@ describe("measureExportWidth", () => {
 		expect(measureExportWidth(root)).toBe(200 + 36 * 9);
 	});
 });
+
+describe("expandForCapture — clipping containers", () => {
+	it("opens scrollers to their content and restores them afterwards", () => {
+		const root = document.createElement("div");
+		const scroller = document.createElement("div");
+		scroller.style.overflow = "auto";
+		scroller.style.maxHeight = "100px";
+		scroller.style.flex = "1 1 0%";
+		const band = document.createElement("div");
+		band.style.overflow = "hidden";
+		band.style.position = "absolute";
+		const child = document.createElement("div");
+		const hidden = document.createElement("div");
+		hidden.dataset.noExport = "";
+		scroller.append(child, hidden);
+		root.append(scroller, band);
+		document.body.appendChild(root);
+
+		const snapshots = expandForCapture(root);
+		try {
+			expect(scroller.style.overflow).toBe("visible");
+			expect(scroller.style.maxHeight).toBe("none");
+			expect(scroller.style.flex).toBe("0 0 auto");
+			expect(scroller.style.width).toBe("0px");
+			expect(band.style.overflow).toBe("visible");
+			expect(band.style.height).toBe("");
+			expect(root.style.alignSelf).toBe("flex-start");
+		} finally {
+			restoreAfterCapture(snapshots);
+		}
+
+		expect(scroller.style.overflow).toBe("auto");
+		expect(scroller.style.maxHeight).toBe("100px");
+		expect(band.style.overflow).toBe("hidden");
+		root.remove();
+	});
+});

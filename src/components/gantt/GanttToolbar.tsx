@@ -101,7 +101,7 @@ export default function GanttToolbar({
 			// with setProject in the same event handler so React lands
 			// on (project: loaded, isDirty: false) in a single render.
 			markClean();
-		} catch (_err) {
+		} catch {
 			alert("Failed to load file. Make sure it's a valid .gantarr.json file.");
 		}
 		if (fileInputRef.current) fileInputRef.current.value = "";

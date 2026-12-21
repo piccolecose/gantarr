@@ -94,7 +94,7 @@ function GanttEditorInner() {
 				const loaded = await loadJson(file);
 				setProject(loaded);
 				markClean();
-			} catch (_err) {
+			} catch {
 				alert(
 					"Failed to load file. Make sure it's a valid .gantarr.json file.",
 				);

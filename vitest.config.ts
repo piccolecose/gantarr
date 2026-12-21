@@ -14,5 +14,13 @@ export default defineConfig({
 		// btoa/atob, Blob, Response).
 		environment: "jsdom",
 		include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
+		coverage: {
+			provider: "v8",
+			include: ["src/**/*.{ts,tsx}"],
+			exclude: ["src/**/*.test.{ts,tsx}", "src/routeTree.gen.ts"],
+			reporter: ["text", "text-summary", "json-summary"],
+			// Ratchet: raise towards 75% as test PRs land; never lower it.
+			thresholds: { lines: 47 },
+		},
 	},
 });
